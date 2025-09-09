@@ -24,21 +24,21 @@ export default function Trustbar() {
   const loop = [...icons, ...icons];
 
   return (
-    <section aria-label="Trusted by" className="bg-white">
-      <div className="mx-auto max-w-6xl px-4 py-12 md:py-20">
+    <section aria-label="Trusted by" className="bg-gradient-to-b from-white to-gray-50">
+      <div className="mx-auto max-w-6xl px-4 py-14 md:py-20">
         <Reveal as="div" className="text-center">
-          <p className="text-xs font-medium uppercase tracking-wider text-gray-500">
+          <p className="text-sm font-semibold uppercase tracking-wider text-gray-600">
             Dipercaya brand & dibangun dengan stack populer
           </p>
         </Reveal>
 
-        <Reveal as="div" delay={120} className="mt-8 relative group">
-          <div className="overflow-hidden">
-            <div className="flex flex-nowrap items-center gap-12 py-3 will-change-transform animate-[scroll-right_28s_linear_infinite] group-hover:[animation-play-state:paused]">
+        <Reveal as="div" delay={120} className="mt-10 relative group">
+          <div className="overflow-hidden rounded-xl bg-white/50 p-2 shadow-sm backdrop-blur-sm">
+            <div className="flex flex-nowrap items-center gap-16 py-4 will-change-transform animate-[scroll-right_28s_linear_infinite] group-hover:[animation-play-state:paused]">
               {loop.map((it, idx) => (
                 <span
                   key={it.name + idx}
-                  className="inline-flex h-16 w-36 md:h-20 md:w-44 items-center justify-center opacity-80 transition hover:opacity-100"
+                  className="inline-flex h-20 w-40 items-center justify-center opacity-70 transition-all duration-300 hover:opacity-100 hover:scale-110"
                   title={it.name}
                 >
                   <i className={`${it.className} text-5xl md:text-6xl`} aria-hidden="true" />
@@ -48,8 +48,8 @@ export default function Trustbar() {
             </div>
           </div>
 
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-16 bg-gradient-to-r from-white to-transparent" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-16 bg-gradient-to-l from-white to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-white to-transparent" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-white to-transparent" />
         </Reveal>
       </div>
     </section>

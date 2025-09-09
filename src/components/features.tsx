@@ -36,18 +36,18 @@ const features = [
 
 export default function Features() {
   return (
-    <section id="features" className="bg-white">
-      <div className="mx-auto max-w-6xl px-4 py-16 md:py-24">
+    <section id="features" className="bg-gradient-to-b from-white to-gray-50">
+      <div className="mx-auto max-w-6xl px-4 py-20 md:py-28">
         <Reveal as="div" className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+          <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl md:text-5xl">
             Layanan yang kami tawarkan
           </h2>
-          <p className="mt-3 text-gray-600">
+          <p className="mt-4 text-lg text-gray-600">
             Solusi lengkap pembuatan website: dari desain, development, hingga maintenance.
           </p>
         </Reveal>
 
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-16 grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
           {features.map(({ title, desc, Icon }, idx) => (
             <Reveal
               key={title}
@@ -55,13 +55,15 @@ export default function Features() {
               delay={idx * 80}
               className="group"
             >
-              <div className="relative rounded-2xl p-[1px] bg-gray-200/40 transition-transform duration-200 group-hover:-translate-y-1">
-                <div className="rounded-2xl border bg-white p-6 shadow-sm transition-shadow group-hover:shadow-md">
-                  <div className="flex items-center gap-3">
-                    <Icon className="h-6 w-6 text-gray-700" />
-                    <h3 className="text-lg font-semibold text-gray-900">{title}</h3>
+              <div className="relative rounded-3xl p-[1px] bg-gradient-to-br from-gray-200/50 to-gray-300/50 transition-all duration-500 group-hover:from-blue-200/70 group-hover:to-purple-200/70 group-hover:-translate-y-2">
+                <div className="rounded-3xl border bg-white p-7 shadow-glow transition-all duration-300 group-hover:shadow-lg">
+                  <div className="flex items-center gap-4">
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-gray-100 group-hover:bg-gradient-to-br group-hover:from-blue-50 group-hover:to-purple-50 transition-colors duration-300">
+                      <Icon className="h-6 w-6 text-gray-700 group-hover:text-blue-600 transition-colors duration-300" />
+                    </div>
+                    <h3 className="text-xl font-bold text-gray-900">{title}</h3>
                   </div>
-                  <p className="mt-2 text-sm text-gray-600">{desc}</p>
+                  <p className="mt-4 text-gray-600">{desc}</p>
                 </div>
               </div>
             </Reveal>

@@ -30,18 +30,18 @@ const tiers = [
 
 export default function Pricing() {
   return (
-    <section id="pricing" className="bg-white">
-      <div className="mx-auto max-w-6xl px-4 py-16 md:py-24">
+    <section id="pricing" className="bg-gradient-to-b from-white to-gray-50 py-20 md:py-28">
+      <div className="mx-auto max-w-6xl px-4">
         <Reveal as="div" className="mx-auto max-w-2xl text-center">
-          <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
+          <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl md:text-5xl">
             Paket fleksibel untuk kebutuhanmu
           </h2>
-          <p className="mt-3 text-gray-600">
+          <p className="mt-4 text-lg text-gray-600">
             Transparan, bisa dikustom, dan fokus hasil. Harga dapat disesuaikan dengan scope proyek.
           </p>
         </Reveal>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
+        <div className="mt-16 grid gap-8 md:grid-cols-3">
           {tiers.map((tier, idx) => (
             <Reveal
               key={tier.name}
@@ -50,27 +50,35 @@ export default function Pricing() {
               className="group"
             >
               <div
-                className={`relative rounded-2xl p-[1px] transition-transform duration-200 group-hover:-translate-y-1 ${
+                className={`relative rounded-3xl p-[1px] transition-all duration-500 group-hover:-translate-y-2 ${
                   tier.highlight
-                    ? "bg-gradient-to-br from-gray-300/60 to-transparent"
-                    : "bg-gradient-to-br from-gray-200/40 to-transparent"
+                    ? "bg-gradient-to-br from-blue-300/70 via-purple-300/70 to-pink-300/70 scale-105"
+                    : "bg-gradient-to-br from-gray-200/50 to-gray-300/50"
                 }`}
               >
                 <div
-                  className={`rounded-2xl border bg-white p-6 shadow-sm transition-shadow ${
-                    tier.highlight ? "shadow-glow" : "group-hover:shadow-md"
+                  className={`rounded-3xl border bg-white p-7 shadow-glow transition-all duration-300 ${
+                    tier.highlight ? "shadow-lg bg-gradient-to-b from-white to-gray-50" : "group-hover:shadow-lg"
                   }`}
                 >
+                  {tier.highlight && (
+                    <div className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-gradient-to-r from-blue-500 to-purple-500 px-4 py-1 text-xs font-bold text-white">
+                      POPULAR
+                    </div>
+                  )}
                   <div className="flex items-baseline justify-between">
-                    <h3 className="text-lg font-semibold text-gray-900">{tier.name}</h3>
-                    <div className="text-2xl font-bold text-gray-900">{tier.price}</div>
+                    <h3 className="text-xl font-bold text-gray-900">{tier.name}</h3>
+                    <div className="text-3xl font-bold bg-gradient-to-r from-gray-900 to-gray-700 bg-clip-text text-transparent">
+                      {tier.price}
+                    </div>
                   </div>
-                  <p className="mt-2 text-sm text-gray-600">{tier.desc}</p>
+                  <p className="mt-3 text-gray-600">{tier.desc}</p>
  
-                  <ul className="mt-6 space-y-2 text-sm text-gray-700">
+                  <ul className="mt-7 space-y-3 text-gray-700">
                     {tier.features.map((f) => (
-                      <li key={f} className="flex items-center gap-2">
-                        <CheckCircle2 className="h-4 w-4 text-gray-700" /> {f}
+                      <li key={f} className="flex items-start gap-3">
+                        <CheckCircle2 className="h-5 w-5 text-green-500 mt-0.5 flex-shrink-0" /> 
+                        <span className="text-gray-700">{f}</span>
                       </li>
                     ))}
                   </ul>
@@ -79,7 +87,7 @@ export default function Pricing() {
                     href={tier.cta.href}
                     target="_blank"
                     rel="noreferrer"
-                    className={`mt-6 inline-flex w-full items-center justify-center rounded-md px-4 py-2 text-sm ${
+                    className={`mt-8 inline-flex w-full items-center justify-center rounded-lg px-5 py-3 text-base font-medium transition-all duration-300 hover:scale-105 ${
                       tier.highlight ? "btn-primary" : "btn-outline"
                     }`}
                   >

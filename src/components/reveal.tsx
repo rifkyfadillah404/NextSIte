@@ -7,6 +7,7 @@ type RevealProps = {
   delay?: number; // in ms
   once?: boolean;
   as?: keyof React.JSX.IntrinsicElements;
+  variants?: "fade" | "slide" | "slide-left" | "slide-right" | "scale";
 };
 
 export default function Reveal({
@@ -15,6 +16,7 @@ export default function Reveal({
   delay = 0,
   once = true,
   as = "div",
+  variants = "slide",
 }: RevealProps) {
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
@@ -41,10 +43,38 @@ export default function Reveal({
     return () => observer.disconnect();
   }, [once]);
 
+  // Animation variants
+  const getAnimationClasses = () => {
+    switch (variants) {
+      case "fade":
+        return inView ? "opacity-100" : "opacity-0";
+      case "slide":
+        return inView 
+          ? "opacity-100 translate-y-0 translate-x-0" 
+          : "opacity-0 translate-y-6";
+      case "slide-left":
+        return inView 
+          ? "opacity-100 translate-y-0 translate-x-0" 
+          : "opacity-0 translate-y-6 -translate-x-4";
+      case "slide-right":
+        return inView 
+          ? "opacity-100 translate-y-0 translate-x-0" 
+          : "opacity-0 translate-y-6 translate-x-4";
+      case "scale":
+        return inView 
+          ? "opacity-100 translate-y-0 scale-100" 
+          : "opacity-0 translate-y-6 scale-90";
+      default:
+        return inView 
+          ? "opacity-100 translate-y-0" 
+          : "opacity-0 translate-y-6";
+    }
+  };
+
   const combinedClassName = [
     "transition-all duration-700 ease-out",
     "will-change-transform will-change-opacity",
-    inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-6",
+    getAnimationClasses(),
     className,
   ].join(" ");
 

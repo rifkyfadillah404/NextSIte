@@ -24,19 +24,19 @@ export default function Navbar() {
 
   return (
     <header
-      className={`sticky top-0 z-50 glass-dark ${
-        scrolled ? "shadow-sm" : ""
+      className={`sticky top-0 z-50 glass-dark transition-all duration-300 ${
+        scrolled ? "shadow-lg" : "shadow-sm"
       }`}
     >
       <nav className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3">
         {/* Brand */}
-        <Link href="/" className="group flex items-center gap-2">
-          <Rocket className="h-6 w-6 text-white" />
+        <Link href="/" className="group flex items-center gap-2 transition-transform hover:scale-105">
+          <Rocket className="h-6 w-6 text-white transition-transform group-hover:rotate-12" />
           <div className="flex flex-col leading-tight">
-            <span className="text-base font-extrabold text-white">
+            <span className="text-base font-extrabold text-white transition-colors group-hover:text-gray-200">
               NextSite
             </span>
-            <span className="text-[10px] tracking-wide text-gray-400 group-hover:text-gray-200">
+            <span className="text-[10px] tracking-wide text-gray-400 transition-colors group-hover:text-gray-300">
               Web Agency
             </span>
           </div>
@@ -48,7 +48,7 @@ export default function Navbar() {
             <a
               key={item.href}
               href={item.href}
-              className="relative rounded-md px-3 py-1.5 text-sm text-gray-200 transition hover:text-white after:absolute after:left-3 after:right-3 after:-bottom-[2px] after:h-[2px] after:origin-left after:scale-x-0 after:rounded-full after:bg-white/60 after:transition-transform after:duration-200 hover:after:scale-x-100"
+              className="relative rounded-md px-3 py-1.5 text-sm text-gray-200 transition-all duration-300 hover:text-white hover:scale-105 after:absolute after:left-3 after:right-3 after:-bottom-[2px] after:h-[2px] after:origin-left after:scale-x-0 after:rounded-full after:bg-white/60 after:transition-transform after:duration-300 hover:after:scale-x-100"
             >
               {item.label}
             </a>
@@ -61,7 +61,7 @@ export default function Navbar() {
             href="https://wa.me/6285780520587?text=Halo%20NextSite,%20saya%20ingin%20konsultasi%20pembuatan%20website"
             target="_blank"
             rel="noreferrer"
-            className="btn-primary inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm"
+            className="btn-primary inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-300 hover:scale-105"
           >
             <Phone className="h-4 w-4" /> Chat WhatsApp
           </a>
@@ -69,7 +69,7 @@ export default function Navbar() {
 
         {/* Mobile toggle */}
         <button
-          className="inline-flex items-center justify-center rounded-md border border-white/10 text-gray-200 hover:bg-white/5 px-2.5 py-1.5 md:hidden"
+          className="inline-flex items-center justify-center rounded-lg border border-white/10 bg-white/5 p-2 text-gray-200 transition-all duration-300 hover:bg-white/10 hover:text-white md:hidden"
           aria-expanded={open}
           aria-label="Toggle menu"
           onClick={() => setOpen((v) => !v)}
@@ -80,14 +80,14 @@ export default function Navbar() {
 
       {/* Mobile panel */}
       {open && (
-        <div className="border-t border-white/10 bg-black/70 md:hidden">
+        <div className="border-t border-white/10 bg-black/70 md:hidden animate-float-y">
           <div className="mx-auto max-w-7xl space-y-1.5 px-4 py-3">
             {NAV_ITEMS.map((item) => (
               <a
                 key={item.href}
                 href={item.href}
                 onClick={() => setOpen(false)}
-                className="block rounded-md px-3 py-2 text-sm text-gray-200 transition hover:bg-white/5 hover:text-white"
+                className="block rounded-md px-3 py-2 text-sm text-gray-200 transition-all duration-300 hover:scale-105 hover:bg-white/5 hover:text-white"
               >
                 {item.label}
               </a>
@@ -97,7 +97,7 @@ export default function Navbar() {
               target="_blank"
               rel="noreferrer"
               onClick={() => setOpen(false)}
-              className="btn-primary mt-2 block w-full rounded-lg px-3 py-2 text-center text-sm font-medium"
+              className="btn-primary mt-2 block w-full rounded-lg px-3 py-2 text-center text-sm font-medium transition-all duration-300 hover:scale-105"
             >
               Chat WhatsApp
             </a>
