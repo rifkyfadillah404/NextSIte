@@ -58,7 +58,7 @@ export default function Hero() {
           <div className="absolute -inset-8 -z-10 rounded-3xl bg-gradient-to-tr from-blue-300/30 via-purple-200/30 to-pink-300/30 blur-2xl animate-pulse" />
           <div className="relative mx-auto aspect-[4/3] w-full max-w-md overflow-hidden rounded-2xl border border-black/5 bg-white shadow-glow md:max-w-lg animate-float-y transition-transform duration-700 hover:scale-105">
             <Image
-              src="/assets/logo.jpg"
+              src="/assets/logo2.jpg"
               alt="Contoh website NextSite"
               fill
               sizes="(min-width: 1024px) 512px, (min-width: 768px) 50vw, 90vw"

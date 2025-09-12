@@ -24,32 +24,38 @@ export default function Trustbar() {
   const loop = [...icons, ...icons];
 
   return (
-    <section aria-label="Trusted by" className="bg-gradient-to-b from-white to-gray-50">
-      <div className="mx-auto max-w-6xl px-4 py-14 md:py-20">
-        <Reveal as="div" className="text-center">
-          <p className="text-sm font-semibold uppercase tracking-wider text-gray-600">
-            Dipercaya brand & dibangun dengan stack populer
+    <section aria-label="Technologies" className="relative py-16 overflow-hidden">
+      <div className="absolute inset-0 bg-gradient-to-br from-indigo-50/20 via-white to-purple-50/20 dark:from-gray-900 dark:via-gray-900 dark:to-gray-900/50"></div>
+      
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <Reveal as="div" className="text-center mb-16">
+          <h2 className="text-lg font-semibold text-indigo-600 dark:text-indigo-400 tracking-wide uppercase" style={{ fontFamily: 'Aptos, sans-serif' }}>
+            Teknologi Terdepan
+          </h2>
+          <p className="mt-2 text-3xl font-bold text-gray-900 dark:text-white sm:text-4xl" style={{ fontFamily: 'Montserrat, sans-serif' }}>
+            Dibangun dengan Stack Populer
           </p>
         </Reveal>
 
-        <Reveal as="div" delay={120} className="mt-10 relative group">
-          <div className="overflow-hidden rounded-xl bg-white/50 p-2 shadow-sm backdrop-blur-sm">
-            <div className="flex flex-nowrap items-center gap-16 py-4 will-change-transform animate-[scroll-right_28s_linear_infinite] group-hover:[animation-play-state:paused]">
+        <Reveal as="div" delay={120} className="relative group">
+          <div className="overflow-hidden py-8">
+            <div className="flex flex-nowrap items-center gap-24 py-4 will-change-transform animate-[scroll-right_25s_linear_infinite] group-hover:[animation-play-state:paused]">
               {loop.map((it, idx) => (
-                <span
+                <div
                   key={it.name + idx}
-                  className="inline-flex h-20 w-40 items-center justify-center opacity-70 transition-all duration-300 hover:opacity-100 hover:scale-110"
+                  className="inline-flex items-center justify-center"
                   title={it.name}
                 >
-                  <i className={`${it.className} text-5xl md:text-6xl`} aria-hidden="true" />
+                  <i className={`${it.className} text-6xl md:text-7xl transition-all duration-300 hover:scale-110`} aria-hidden="true" />
                   <span className="sr-only">{it.name}</span>
-                </span>
+                </div>
               ))}
             </div>
           </div>
 
-          <div className="pointer-events-none absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-white to-transparent" />
-          <div className="pointer-events-none absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-white to-transparent" />
+          {/* Gradient overlays for smooth fade effect */}
+          <div className="pointer-events-none absolute inset-y-0 left-0 w-40 bg-gradient-to-r from-white dark:from-gray-900 to-transparent z-10" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 w-40 bg-gradient-to-l from-white dark:from-gray-900 to-transparent z-10" />
         </Reveal>
       </div>
     </section>
